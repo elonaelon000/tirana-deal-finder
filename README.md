@@ -1,213 +1,172 @@
 # TIRANA/41
 
-A bilingual property-intelligence platform that estimates a fair price for apartments in
-Tirana, then flags **great / good / market-price** deals. It includes photographic listings,
-a three-mode city map, market analytics, saved properties, comparison, buyer documents,
-a mortgage calculator and a chat assistant.
+### Find the place. Know the value.
 
-This is the reference build for a 3-week (plus a Week 0 warm-up) summer school on
-**building software with AI**. The goal isn't to memorize syntax — it's to design, build,
-and debug a real product using an AI coding assistant.
+A property-intelligence platform for Tirana designed to make discovering, understanding, and comparing properties easier.
 
-The interface is fully responsive and uses the `TIRANA/41` editorial design system.
+`Tirana · 41° N`
 
-## What it does
-
-- **Prices every listing** with a machine-learning model trained on ~4,500 real Tirana listings.
-- **Grades each one** great / good / market by comparing the predicted price to the asking price.
-- **Lets you browse & filter** listings, with a deal badge on every card.
-- **Shows the market** on an analytics page: charts + a color-coded map of every listing.
-- **Answers questions** through a chat assistant that calls the app's own functions
-  (e.g. "best deals under €150k", "price a 90m² 2-bed with an elevator").
+> **Collaborative project**  
+> My contribution: **Front-End Development · UI/UX · Product Identity · Final Integration**
+>
+> **Data preprocessing and machine-learning model development were handled by other project contributors.**
 
 ---
 
-## Tech stack
+## ✦ What It Does
 
-- **Data & ML:** Python, pandas, scikit-learn, joblib
-- **Web:** Flask, Jinja, custom responsive CSS
-- **Visualization:** Chart.js, Leaflet (+ markercluster)
-- **AI layer:** Google Gemini via the `google-genai` SDK (tool-calling)
-- **Tooling:** Git/GitHub, VS Code + WSL
+TIRANA/41 brings property discovery and decision-making tools together in one platform.
+
+Users can:
+
+- Browse and filter property listings
+- View detailed property information and photography
+- See estimated property values and deal classifications
+- Explore properties through an interactive Tirana map
+- View market data and analytics
+- Save properties and compare different options
+- Use buyer-focused tools such as a mortgage calculator
+- Interact with an AI assistant for property-related questions
+
+The goal is to go beyond a traditional listings website and help users better understand the properties they are considering.
 
 ---
 
-## New to the terminal, Git, or VS Code?
+## ✦ My Contribution
 
-If you're not comfortable with WSL, the terminal, Git, or virtual environments yet,
-**start with [`SETUP.md`](SETUP.md)** — the Week 0 guide that walks through installing
-everything from scratch. Come back here once your environment is ready.
+My main responsibility in **TIRANA/41** was designing and developing the final user experience.
+
+I focused on transforming the project into a platform that feels **modern, reliable, intuitive, and genuinely usable** — not simply a functional website.
+
+My work included:
+
+- Designing and integrating the final responsive interface
+- Creating the **TIRANA/41** name and visual identity
+- Redesigning navigation and overall user flow
+- Developing the presentation of property listings and detail pages
+- Creating the experience around saved properties and comparisons
+- Integrating maps and market information into the interface
+- Adding buyer-focused experiences such as the mortgage calculator
+- Integrating the AI assistant into the wider user experience
+- Introducing culturally relevant visual elements
+- Bringing the project's different features together into one consistent platform
+
+The goal wasn't simply to make the website look better.
+
+### **It was to make it feel like a real product.**
+
+I wanted users to move naturally from discovering a property to understanding it, comparing it, and making a more informed decision.
 
 ---
 
-## Quick start
+## ✦ Why TIRANA/41?
 
-Run these from a terminal (WSL / Ubuntu) with Python 3.10+ installed.
+I created the name **TIRANA/41** to give the platform an identity connected directly to the city.
+
+**TIRANA** — the city and community the platform is designed around.
+
+**41** — a reference to Tirana's approximate latitude, **41° N**.
+
+**/** — a digital detail that gives the identity a modern, technology-driven character.
+
+Together, the name sits somewhere between a **place, a coordinate, and a digital product**.
+
+---
+
+## ✦ Designing for Community
+
+For the sign-in experience, I chose imagery featuring **women in traditional Albanian clothing**.
+
+The choice was intentional. I wanted creating an account to feel less like entering another website and more like **joining a local community**.
+
+It connects the modern interface with Albanian culture and gives TIRANA/41 a stronger sense of place and identity.
+
+---
+
+## ✦ Tech Stack
+
+### My Main Focus
+`HTML` · `CSS` · `JavaScript` · `Jinja` · `Flask`
+
+### Project Technologies
+`Python` · `pandas` · `scikit-learn` · `joblib` · `Leaflet` · `Chart.js` · `Google Gemini`
+
+> TIRANA/41 was developed collaboratively. My primary responsibility was the front-end, UI/UX, product identity, and final website integration. Data preprocessing and machine-learning model development were handled by other contributors.
+
+---
+
+## ✦ Run Locally
+
+Requires **Python 3.10+**.
+
+### 1. Clone the repository
 
 ```bash
-# 1. Get the code
-git clone https://github.com/evisp/tirana-deal-finder.git
+git clone https://github.com/elonaelon000/tirana-deal-finder.git
 cd tirana-deal-finder
+```
 
-# 2. Create and activate a virtual environment
+### 2. Create and activate a virtual environment
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
-# 3. Install the dependencies
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# 4. Add your API key (for the chat assistant)
+### 4. Configure the AI assistant (optional)
+
+```bash
 cp .env.example .env
-#   then open .env and paste your free Gemini key into GEMINI_API_KEY=
-#   (get one at https://aistudio.google.com  ->  "Get API key")
+```
 
-# 5. Clean the data and train the model (creates the files the app needs)
+Add your own Gemini API key to `.env`:
+
+```text
+GEMINI_API_KEY=your_api_key_here
+```
+
+The listings and analytics features work without an API key. The AI chat assistant requires a Gemini key.
+
+### 5. Prepare the data and model
+
+The project includes preprocessing and model-training components developed by other contributors. Run the included smoke test to generate the files required by the application:
+
+```bash
 python tests/smoke_test.py
+```
 
-# 6. Start the web app
+### 6. Start the website
+
+```bash
 python -m app.app
 ```
 
-Then open **http://localhost:5000** in your browser.
+Then open:
 
-> The listings site and analytics page work without an API key. The **chat assistant**
-> needs a Gemini key in `.env`. Free-tier quota is per Google Cloud **project**, not per key —
-> so each student should use their own Google account/project.
-
----
-
-## Running each part
-
-| I want to… | Command |
-|---|---|
-| Clean the raw data | `python -m backend.preprocessing` |
-| Train + save the model and run all checks | `python tests/smoke_test.py` |
-| Run the web app (site + analytics + chat) | `python -m app.app` |
-| Talk to the assistant in the terminal | `python -m backend.chat "best deals under 150000?"` |
-| Chat interactively in the terminal | `python -m backend.chat` |
-| Check the AI layer (no API calls used) | `python tests/smoke_test_ai.py` |
-| Open the teaching notebooks | `jupyter notebook` then open `notebooks/` |
-
----
-
-## How the course is structured
-
-The build is split into six sessions, each saved as a **git tag** so you can jump to the
-exact state of the code at any point.
-
-| Tag | Session | What's built |
-|---|---|---|
-| `session-1` | Data → Clean dataset + EDA | `backend/preprocessing.py`, cleaning notebook |
-| `session-2` | Model + deal scorer | `backend/model.py`, modeling notebook, `model.joblib` |
-| `session-3` | Home page + deal badges | Flask app, listing cards, detail page |
-| `session-4` | Analytics + price map | `backend/stats.py`, charts, Leaflet map |
-| `session-5` | Functions → AI tools | `backend/tools.py`, `llm.py`, `chat.py` |
-| `session-6` | Chat assistant in the app | `/chat` route, chat widget |
-
-To view the code as it was at a given session:
-
-```bash
-git checkout session-3     # look at the Session 3 state
-git checkout main          # return to the latest version
-```
-
-> **Read docs from `main`, run code from tags.** The README and other docs live on `main`
-> and are always current; the tags are frozen snapshots of the code for each session.
-
----
-
-## Following the sessions
-
-We build this project across six sessions. Each session is saved as a **tag** —
-a frozen snapshot of the code at that point. Checking them out in order lets you
-**watch the project grow**: `session-1` is just data cleaning; by `session-4` there's
-a full web app with a map.
-
-Each week, start fresh from that week's session. The ritual is always the same
-**three steps**:
-
-```bash
-# 1. Switch to this week's session
-git checkout session-1      # then session-2, session-3, ... in the following weeks
-
-# 2. Rebuild the data + model (they aren't stored in git — you generate them)
-python tests/smoke_test.py
-
-# 3. Run whatever that session built
-python -m app.app           # (Sessions 3+; earlier sessions run their own scripts)
-```
-
-That's it: **checkout → smoke test → run.**
-
-### A few things that are normal (not errors!)
-
-- **"You are in 'detached HEAD' state"** — Git always says this when you check out a tag.
-  It just means you're viewing a snapshot. You can safely ignore it.
-- **Files appear and disappear between sessions** — that's the point. Earlier sessions
-  simply have fewer files, because less had been built yet.
-- **Your tweaks from last week are gone after switching** — expected. Each week we start
-  clean from the new session. Homework is for practice; you don't need to keep it.
-
-### Don't forget the smoke test
-
-The trained model and cleaned data are **not** stored in git — you regenerate them with
-`python tests/smoke_test.py`. If you skip this after a checkout, the site will run but every
-listing will say **"no estimate"** (because there's no model yet). Just run the smoke test
-and restart.
-
-### What runs at each session
-
-- **`session-1`** — data cleaning. Run: `python -m backend.preprocessing`
-- **`session-2`** — the model. Run: `python tests/smoke_test.py` (trains + checks)
-- **`session-3` onward** — the web app. Run: `python -m app.app`, then open
-  <http://localhost:5000>
-
----
-
-## Project structure
-
-```
-tirana-deal-finder/
-├── data/                     # raw dataset (+ generated clean dataset)
-├── models/                   # trained model (generated; not in git)
-├── notebooks/                # teaching notebooks (cleaning, modeling)
-├── backend/                  # logic — reused by the app AND the AI tools
-│   ├── preprocessing.py      #   the data-cleaning pipeline
-│   ├── model.py              #   train / predict / score_deal
-│   ├── stats.py              #   market statistics
-│   ├── tools.py              #   the six functions exposed to the AI
-│   ├── llm.py                #   Gemini wrapper (retry + fallback)
-│   └── chat.py               #   the tool-calling loop
-├── app/                      # the web layer (Flask)
-│   ├── app.py                #   routes
-│   ├── data.py               #   loads listings + model, adds deal grades
-│   ├── templates/            #   pages (home, detail, analytics)
-│   └── static/               #   css + js (charts, map, chat)
-├── tests/                    # smoke tests
-├── requirements.txt
-├── .env.example              # copy to .env and add your key
-└── README.md
+```text
+http://localhost:5000
 ```
 
 ---
 
-## Troubleshooting
+## ✦ My Design Approach
 
-Hitting an error? Common issues (WSL networking, the Gemini SDK, `.env` not loading,
-rate limits) are collected in **[`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)**.
+I designed TIRANA/41 around three principles:
 
----
+**Clarity** — important information should be easy to find and understand.
 
-## Known issues / roadmap
+**Consistency** — listings, maps, tools, and other features should feel like parts of the same platform.
 
-- Some listings have an implausibly low price (a few hundred euros) because the price-per-m²
-  was entered as the total price. These are being cleaned up in a follow-up pass.
-- The model reaches R² ≈ 0.5 — good enough for a clear demo; accuracy improvements are a
-  natural next step (more features, location signal).
+**Identity** — the experience should feel connected to Tirana rather than like a generic real-estate template.
+
+This project strengthened my interest in front-end development because it showed me that good front-end work goes beyond visual styling. It is also about **navigation, interaction, usability, information hierarchy, and product identity**.
 
 ---
 
-## A note on the data
-
-Prices shown are **model estimates for a teaching project**, not real valuations or advice.
-The dataset is a snapshot of public Tirana listings used purely for education.
+### Built for Tirana. Designed around people.
