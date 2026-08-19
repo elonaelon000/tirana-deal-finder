@@ -1,12 +1,10 @@
-WATCH AT :https://www.youtube.com/watch?v=PHXMBGZ17pw
-
-
-
 # TIRANA/41
 
 ### Find the place. Know the value.
 
 A property-intelligence platform for Tirana designed to make discovering, understanding, and comparing properties easier.
+
+WATCH AT :https://www.youtube.com/watch?v=PHXMBGZ17pw
 
 `Tirana · 41° N`
 
