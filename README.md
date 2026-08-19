@@ -1,3 +1,7 @@
+https://www.youtube.com/watch?v=PHXMBGZ17pw
+
+
+
 # TIRANA/41
 
 ### Find the place. Know the value.
