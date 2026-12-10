@@ -99,7 +99,7 @@ It connects the modern interface with Albanian culture and gives TIRANA/41 a str
 
 ## ✦ Run Locally
 
-Requires **Python 3.10+**.
+Requires **Python 3.10+**. For first-time setup on Windows (WSL) or macOS, see the [setup guide](SETUP.md). If you encounter installation or startup errors, see [troubleshooting](TROUBLESHOOTING.md).
 
 ### 1. Clone the repository
 
@@ -133,7 +133,7 @@ Add your own Gemini API key to `.env`:
 GEMINI_API_KEY=your_api_key_here
 ```
 
-The listings and analytics features work without an API key. The AI chat assistant requires a Gemini key.
+The listings and analytics features work without an API key. The AI chat assistant requires a Gemini key. Keep your real key in the local `.env` file, which is ignored by Git. Never put it in `.env.example`, a notebook, or a commit.
 
 ### 5. Prepare the data and model
 
@@ -142,6 +142,8 @@ The project includes preprocessing and model-training components developed by ot
 ```bash
 python tests/smoke_test.py
 ```
+
+The smoke test validates the preprocessing output, evaluates the model on a held-out split, trains and saves the final model, reloads it, and checks sample predictions and deal scores. It prints PASS/FAIL counts and exits with a nonzero status if any check fails. Resolve failures before starting the website. Its metrics are a local evaluation, not a guarantee of real-world property valuation accuracy.
 
 ### 6. Start the website
 
